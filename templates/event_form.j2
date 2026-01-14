@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if object %}Редактировать событие{% else %}Добавить новое событие{% endif %}</title>
+    <link rel="stylesheet" href="{{ static('css/style.css') }}">
+</head>
+<body>
+    <h1>{% if object %}Редактировать событие{% else %}Добавить новое событие{% endif %}</h1>
+
+    <form method="post">
+        {{ csrf_input|safe }}
+
+        <p><strong>Название события:</strong><br>
+            {{ form.event }}
+            {% if form.event.errors %}
+                <span style="color: red;">{{ form.event.errors|join(', ') }}</span>
+            {% endif %}
+        </p>
+
+        <p><strong>Вид спорта:</strong><br>
+            {{ form.sport }}
+            {% if form.sport.errors %}
+                <span style="color: red;">{{ form.sport.errors|join(', ') }}</span>
+            {% endif %}
+        </p>
+
+        <p>
+            <button type="submit">Сохранить</button>
+            <a href="{{ url('event_list') }}">Отмена</a>
+        </p>
+    </form>
+
+    <p><a href="{{ url('event_list') }}">← Назад к списку событий</a> | <a href="{{ url('home') }}">На главную</a></p>
+</body>
+</html>

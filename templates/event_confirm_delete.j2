@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Удалить событие</title>
+    <link rel="stylesheet" href="{{ static('css/style.css') }}">
+</head>
+<body>
+    <h1>Удалить событие?</h1>
+    <p>Вы уверены, что хотите удалить событие <strong>{{ object.event }}</strong> (вид спорта: {{ object.sport.sport }})?</p>
+    <p><em>Внимание: это также удалит все связанные участия (каскадное удаление).</em></p>
+
+    <form method="post">
+        {{ csrf_input|safe }}  <!-- Обязательно |safe -->
+        <button type="submit" style="color: red; font-weight: bold;">Да, удалить</button>
+    </form>
+
+    <p><a href="{{ url('event_list') }}">← Отмена (назад к списку)</a> | <a href="{{ url('home') }}">На главную</a></p>
+</body>
+</html>

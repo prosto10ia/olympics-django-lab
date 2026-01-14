@@ -1,0 +1,36 @@
+# Virtualenv
+.venv/
+venv/
+ENV/
+
+# Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+db.sqlite3
+
+# Static и media (если collectstatic)
+staticfiles/
+media/
+
+# Migrations (если не хочешь коммитить, но для лабы лучше добавить)
+# migrations/
+
+# Локальные настройки (если есть)
+local_settings.py
+.env
+
+# MacOS
+.DS_Store
+
+# PyCharm / JetBrains
+.idea/
+
+# Данные (CSV можно добавить в репозиторий, они не огромные, но если не хочешь — закомментируй)
+# data/
+
+# Логи и временные файлы
+*.log
+*.pot
+*.pyc

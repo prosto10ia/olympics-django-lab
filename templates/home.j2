@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Олимпийские игры — данные и статистика</title>
+    <link rel="stylesheet" href="{{ static('css/style.css') }}">
+</head>
+<body>
+    <h1>Олимпийские игры 120 лет: данные и статистика</h1>
+
+    {% macro render_table(data, title, keys) %}
+        <h2>{{ title }}</h2>
+        <table border="1" cellpadding="5" cellspacing="0">
+            <thead>
+                <tr>
+                    {% for key in keys %}
+                        <th>{{ key.replace('__', ' → ') }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                    <tr>
+                        {% for key in keys %}
+                            <td>{{ row[key] | default('—') }}</td>
+                        {% endfor %}
+                    </tr>
+                {% else %}
+                    <tr><td colspan="{{ keys | length }}">Нет данных</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endmacro %}
+
+    {{ render_table(noc_regions, 'Страны (NOC)', ['noc', 'region']) }}
+    {{ render_table(games, 'Игры', ['games', 'year', 'season', 'city']) }}
+    {{ render_table(sports, 'Виды спорта', ['sport']) }}
+    {{ render_table(events, 'События', ['event', 'sport__sport']) }}
+    {{ render_table(athletes, 'Атлеты', ['athlete_id', 'name', 'sex']) }}
+    {{ render_table(participations, 'Участия (примеры)', ['athlete__name', 'game__games', 'event__event', 'noc__noc', 'team', 'age', 'height', 'weight', 'medal']) }}
+
+    <h2>Статистика</h2>
+    <p><strong>Всего медалей:</strong> {{ total_medals }}</p>
+    <p><strong>Средний возраст участников:</strong> {{ avg_age | round(1) if avg_age else 'N/A' }}</p>
+
+    <h3>Топ-10 стран по медалям</h3>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr><th>Страна</th><th>Медали</th></tr>
+        </thead>
+        <tbody>
+            {% for item in medals_by_noc %}
+                <tr>
+                    <td>{{ item['noc__region'] | default('Неизвестно') }}</td>
+                    <td>{{ item['count'] }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="2">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Топ-10 видов спорта по медалям</h3>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr><th>Вид спорта</th><th>Медали</th></tr>
+        </thead>
+        <tbody>
+            {% for item in medals_by_sport %}
+                <tr>
+                    <td>{{ item['event__sport__sport'] | default('Неизвестно') }}</td>
+                    <td>{{ item['count'] }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="2">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Управление событиями (Event)</h2>
+    <p>Здесь вы можете просматривать, добавлять, редактировать и удалять события.</p>
+    <ul>
+        <li><a href="{{ url('event_list') }}">Список всех событий</a></li>
+        <li><a href="{{ url('event_add') }}">Добавить новое событие</a></li>
+    </ul>
+
+    <p><em>При добавлении/редактировании события вы выбираете связанный вид спорта (Sport) — это демонстрирует работу с связанными сущностями.</em></p>
+</body>
+</html>
